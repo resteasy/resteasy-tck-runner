@@ -483,10 +483,7 @@
                                 <dependency>jakarta.ws.rs:jakarta-restful-ws-tck</dependency>
                             </dependenciesToScan>
                             <excludedGroups>se_bootstrap</excludedGroups>
-                            <excludes>
-                                <!-- This test is being deleted in an upstream PR as it is not correct -->
-                                <exclude>ee.jakarta.tck.ws.rs.spec.client.inject.ClientInjectionIT</exclude>
-                            </excludes>
+                            <excludesFile>${project.build.testOutputDirectory}/excluded-tck-tests.txt</excludesFile>
                         </configuration>
                     </execution>
                     <execution>
