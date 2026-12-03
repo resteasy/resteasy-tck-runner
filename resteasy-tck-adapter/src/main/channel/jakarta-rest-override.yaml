@@ -1,0 +1,11 @@
+# Copyright The RESTEasy Authors
+# SPDX-License-Identifier: Apache-2.0
+#
+# Filtered and used by the jakarta-rest-override profile. The highest version across all channels wins, so this can
+# only upgrade the Jakarta REST API, not downgrade it.
+schemaVersion: "1.0.0"
+name: "Jakarta REST API override"
+streams:
+  - groupId: "jakarta.ws.rs"
+    artifactId: "jakarta.ws.rs-api"
+    version: "${version.jakarta.ws.rs}"
