@@ -619,6 +619,62 @@
                 <debugJvmArgs>-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:${debug.port}</debugJvmArgs>
             </properties>
         </profile>
+
+        <!-- Overrides only the Jakarta REST API provisioned into WildFly, e.g.
+             -Dversion.jakarta.ws.rs=5.0.0-SNAPSHOT
+         -->
+        <profile>
+            <id>jakarta-rest-override</id>
+            <activation>
+                <property>
+                    <name>version.jakarta.ws.rs</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-resources-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>filter-override-channel</id>
+                                <phase>process-resources</phase>
+                                <goals>
+                                    <goal>copy-resources</goal>
+                                </goals>
+                                <configuration>
+                                    <outputDirectory>${project.build.directory}/channel</outputDirectory>
+                                    <resources>
+                                        <resource>
+                                            <directory>src/main/channel</directory>
+                                            <filtering>true</filtering>
+                                        </resource>
+                                    </resources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.wildfly.plugins</groupId>
+                        <artifactId>wildfly-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>server-provisioning</id>
+                                <configuration>
+                                    <channels combine.children="append">
+                                        <channel>
+                                            <manifest>
+                                                <url>file://${project.build.directory}/channel/jakarta-rest-override.yaml</url>
+                                            </manifest>
+                                        </channel>
+                                    </channels>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
 
     <repositories>
