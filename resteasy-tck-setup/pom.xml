@@ -20,7 +20,7 @@
     </description>
     <properties>
         <tck.url>https://download.eclipse.org/ee4j/restful-ws/tck/eftl/jakarta-restful-ws-tck-${version.jakarta.ws.rs.tck}.zip</tck.url>
-        <tck.sha256>91c56fdd555e19e4be7da60efef171c93447a84b1921becde31a382754dd6667</tck.sha256>
+        <tck.sha256>40511a7a8cbe485c5144a1328c01c866950cf43e9bea597578a9fa9d5e808f0c</tck.sha256>
         <tck.artifact.prefix>jakarta-restful-ws-tck-${version.jakarta.ws.rs.tck}</tck.artifact.prefix>
         <tck.download.directory>${project.build.directory}/jakarta-rest-tck</tck.download.directory>
         <tck.artifact.directory>${project.build.directory}/jakarta-rest-tck/restful-ws-tck/artifacts</tck.artifact.directory>

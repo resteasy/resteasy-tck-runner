@@ -25,7 +25,7 @@
         <version.commons-httpclient>3.1</version.commons-httpclient>
         <version.io.smallrye>3.6.0</version.io.smallrye>
         <version.jakarta.tck>2.7</version.jakarta.tck>
-        <version.jakarta.ws.rs>5.0.0-M1</version.jakarta.ws.rs>
+        <version.jakarta.ws.rs>5.0.0-M2</version.jakarta.ws.rs>
         <version.org.hamcrest>[2.2, 2.3-A00)</version.org.hamcrest>
         <version.org.jboss.arquillian>1.10.2.Final</version.org.jboss.arquillian>
         <version.org.jboss.logmanager>3.2.2.Final</version.org.jboss.logmanager>
