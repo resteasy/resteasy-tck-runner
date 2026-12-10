@@ -47,6 +47,9 @@
         <wildfly.channel.manifest.groupId>org.wildfly.channels</wildfly.channel.manifest.groupId>
         <wildfly.channel.manifest.artifactId>wildfly-preview</wildfly.channel.manifest.artifactId>
 
+        <resteasy.feature.pack.groupId>org.jboss.resteasy</resteasy.feature.pack.groupId>
+        <resteasy.feature.pack.artifactId>galleon-preview-feature-pack</resteasy.feature.pack.artifactId>
+
         <resteasy.channel.manifest.groupId>org.jboss.resteasy.channels</resteasy.channel.manifest.groupId>
         <resteasy.channel.manifest.artifactId>resteasy-8.0</resteasy.channel.manifest.artifactId>
 
@@ -281,6 +284,11 @@
                                 <feature-pack>
                                     <groupId>${server.test.feature.pack.groupId}</groupId>
                                     <artifactId>${server.test.feature.pack.artifactId}</artifactId>
+                                </feature-pack>
+                                <feature-pack>
+                                    <groupId>${resteasy.feature.pack.groupId}</groupId>
+                                    <artifactId>${resteasy.feature.pack.artifactId}</artifactId>
+                                    <version>${version.org.jboss.resteasy}</version>
                                 </feature-pack>
                             </feature-packs>
                             <channels>
