@@ -37,6 +37,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - uses: wildfly-extras/wildfly-nightly-download@v2
+        id: wildfly-nightly
       - name: Set up JDKs
         uses: actions/setup-java@v6
         with:
@@ -48,11 +50,11 @@ jobs:
             27
             25
       - name: Build and Test on Java 25
-        run: ./mvnw ${{ env.MVN_ARGS }} clean install
+        run: ./mvnw ${{ env.MVN_ARGS }} clean install '-Dversion.org.wildfly=${{steps.wildfly-nightly.outputs.wildfly-version}}'
       - name: Build and Test on Java 27
-        run: ./mvnw ${{ env.MVN_ARGS }} verify '-Dtest.java.home=${{env.JAVA_HOME_27_X64}}${{env.JAVA_HOME_27_ARM64}}' '-Dtest.report.dir=java27'
+        run: ./mvnw ${{ env.MVN_ARGS }} verify '-Dtest.java.home=${{env.JAVA_HOME_27_X64}}${{env.JAVA_HOME_27_ARM64}}' '-Dtest.report.dir=java27' '-Dversion.org.wildfly=${{steps.wildfly-nightly.outputs.wildfly-version}}'
       - name: Build and Test on Java 21
-        run: ./mvnw ${{ env.MVN_ARGS }} verify '-Dtest.java.home=${{env.JAVA_HOME_21_X64}}${{env.JAVA_HOME_21_ARM64}}' '-Dtest.report.dir=java21'
+        run: ./mvnw ${{ env.MVN_ARGS }} verify '-Dtest.java.home=${{env.JAVA_HOME_21_X64}}${{env.JAVA_HOME_21_ARM64}}' '-Dtest.report.dir=java21' '-Dversion.org.wildfly=${{steps.wildfly-nightly.outputs.wildfly-version}}'
       - name: Upload test logs for failed run
         uses: actions/upload-artifact@v7
         if: failure()

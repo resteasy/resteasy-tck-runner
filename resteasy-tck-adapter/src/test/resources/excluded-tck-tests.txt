@@ -1,4 +1,2 @@
-# This test is being deleted in an upstream PR as it is not correct
-ee.jakarta.tck.ws.rs.spec.client.inject.ClientInjectionIT
 # Challenge created for this https://github.com/jakartaee/rest/issues/1382
 ee.jakarta.tck.ws.rs.spec.context.cdi.RequiredContextInjectionIT#providerInjection
